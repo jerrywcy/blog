@@ -1,4 +1,14 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {};
+// @ts-check
 
-export default nextConfig;
+import createMDX from "@next/mdx";
+const withMDX = createMDX();
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+    pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+    experimental: {
+        typedRoutes: true,
+    },
+};
+
+export default withMDX(nextConfig);
